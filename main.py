@@ -1,12 +1,17 @@
-import os,glob
-G=os.getenv
-f=glob.glob(G('MAKEFUN_INPUT_DIR','/input')+'/*')[0]
-L=open(f).read().split();i=1;o=''
-for _ in[0]*int(L[0]):
- R,C=map(int,L[i:i+2]);i+=2;w=C+1
- g='#'*w+'#'.join(L[i:i+R])+'#'*w;i+=R
- e=g.index('E');v={g.index('S')};s=v;d=0
- while s and e not in s:
-  s={n for p in s for n in(p-1,p+1,p-w,p+w)if g[n]!='#'}-v;v|=s;d+=1
- o+=str(d*(e in s)or-1)+'\n'
-open(G('MAKEFUN_OUTPUT_DIR','/output')+'/'+f.split('/')[-1][:-2]+'out','w').write(o)
+from os import getenv,listdir
+d=getenv('MAKEFUN_INPUT_DIR','/input')
+o=getenv('MAKEFUN_OUTPUT_DIR','/output')
+f=listdir(d)[0]
+L=open(d+'/'+f).read().split()
+p=1
+a=[]
+for _ in range(int(L[0])):
+ r,c=map(int,L[p:p+2]);p+=2
+ g='#'.join(L[p:p+r]);p+=r;c+=1;g+='#'*c
+ u=g.index('S');t=g.index('E')
+ F=V={u};k=0
+ while F and t not in F:
+  F={y for x in F for y in(x-c,x+c,x-1,x+1)if g[y]!='#'and y not in V}
+  V|=F;k+=1
+ a+=[k*(t in F)or-1]
+open(o+'/'+f[:-3]+'.out','w').write('\n'.join(map(str,a)))
