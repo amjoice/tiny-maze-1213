@@ -1,7 +1,12 @@
-import os
-g=os.getenv;f='/'+os.listdir(p:=g('MAKEFUN_INPUT_DIR','/input'))[0];L,o=open(p+f).read().split()[1:],''
-while L:
- r,w=map(int,L[:2]);w+=1;s='#'*w+'#'.join(L[2:2+r])+'#'*w;L=L[2+r:];e,d=s.index('E'),0;p=q={s.index('S')}
- while q and e not in q:p,q,d=q,{x+y for x in q for y in(-1,1,w,-w) if'#'<s[x+y]}-p-q,d+1
- o+=f'{d*(e in q)or-1}\n'
-open(g('MAKEFUN_OUTPUT_DIR','/output')+f[:-2]+'out','w').write(o)
+import os,glob
+G=os.getenv
+f=glob.glob(G('MAKEFUN_INPUT_DIR','/input')+'/*')[0]
+L=open(f).read().split();i=1;o=''
+for _ in[0]*int(L[0]):
+ R,C=map(int,L[i:i+2]);i+=2;w=C+1
+ g='#'*w+'#'.join(L[i:i+R])+'#'*w;i+=R
+ e=g.index('E');v={g.index('S')};s=v;d=0
+ while s and e not in s:
+  s={n for p in s for n in(p-1,p+1,p-w,p+w)if g[n]!='#'}-v;v|=s;d+=1
+ o+=str(d*(e in s)or-1)+'\n'
+open(G('MAKEFUN_OUTPUT_DIR','/output')+'/'+f.split('/')[-1][:-2]+'out','w').write(o)
